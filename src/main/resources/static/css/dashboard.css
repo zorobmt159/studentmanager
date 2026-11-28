@@ -21,12 +21,41 @@ body {
   padding: 0 20px;
 }
 
-.page-title {
+.page-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   margin: 0 0 26px;
+}
+
+.page-title {
+  margin: 0;
   text-align: center;
   font-size: 32px;
   font-weight: 700;
   color: #2c3e50;
+}
+
+.swagger-link {
+  position: absolute;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 5px;
+  border: 1px solid #d5dbe2;
+  background: #ffffff;
+  color: #2480b9;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.swagger-link:hover {
+  background: #eaf4fb;
+  border-color: #2480b9;
 }
 
 .panel {
