@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quản lý sinh viên</title>
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <script src="/js/dashboard.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <h1 class="page-title">Quản lý sinh viên</h1>
+
+    <!-- Khối tìm kiếm -->
+    <section class="panel">
+      <form id="searchForm" class="search-row">
+        <input type="text" id="keyword" placeholder="Tìm theo mã SV / họ tên / email / SĐT..." aria-label="Tìm kiếm sinh viên">
+        <button type="submit" class="btn btn-blue">Tìm kiếm</button>
+        <button type="button" class="btn btn-gray" id="clearSearchBtn">Xóa tìm kiếm</button>
+      </form>
+    </section>
+
+    <!-- Khối thêm / sửa sinh viên -->
+    <section class="panel">
+      <h2 class="panel-title" id="formTitle">Thêm sinh viên</h2>
+      <div id="formNotice" class="notice" hidden></div>
+      <form id="studentForm" novalidate>
+        <div class="form-row">
+          <input type="text" id="fStudentCode" name="studentCode" placeholder="Mã sinh viên" required maxlength="255" autocomplete="off">
+          <input type="text" id="fFullName" name="fullName" placeholder="Họ và tên" required maxlength="255" autocomplete="off">
+          <input type="email" id="fEmail" name="email" placeholder="Email" required maxlength="255" autocomplete="off">
+          <input type="text" id="fPhone" name="phone" placeholder="Số điện thoại" maxlength="255" autocomplete="off">
+          <input type="text" id="fClassName" name="className" placeholder="Lớp" maxlength="255" list="classList" autocomplete="off">
+          <datalist id="classList"></datalist>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-blue" id="submitBtn">Thêm sinh viên</button>
+          <button type="button" class="btn btn-gray" id="cancelBtn">Hủy</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Khối bảng danh sách -->
+    <section class="panel table-panel">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mã SV</th>
+              <th>Họ và tên</th>
+              <th>Email</th>
+              <th>SĐT</th>
+              <th>Lớp</th>
+              <th>Hành động</th>
+            </tr>
+          </thead>
+          <tbody id="studentRows">
+            <tr><td colspan="6" class="empty">Đang tải dữ liệu...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
